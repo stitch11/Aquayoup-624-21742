@@ -40,6 +40,11 @@
 #include "MiscPackets.h"
 #include "Transport.h"
 
+//Stitch commande presse papier pour "ncp id", "npc guid", "gob id","gob id" 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 class misc_commandscript : public CommandScript
 {
 public:
@@ -94,7 +99,9 @@ public:
             { "setskill",         rbac::RBAC_PERM_COMMAND_SETSKILL,         false, &HandleSetSkillCommand,         "" },
 
 			//Stitch commande pour conaitre les metiers d'une cible
-			{ "skills",             rbac::RBAC_PERM_COMMAND_PINFO,    false, &HandleSkillsInfoCommand,  "" },
+			{ "skills",           rbac::RBAC_PERM_COMMAND_PINFO,    false, &HandleSkillsInfoCommand,  "" },
+			//Stitch commande presse papier pour "ncp id", "npc guid", "gob id","gob id" 
+			{ "clip",             rbac::RBAC_PERM_COMMAND_PINFO,    false, &HandleClipCommand,  "" },
 
 			{ "showarea",         rbac::RBAC_PERM_COMMAND_SHOWAREA,         false, &HandleShowAreaCommand,         "" },
             { "summon",           rbac::RBAC_PERM_COMMAND_SUMMON,           false, &HandleSummonCommand,           "" },
@@ -1454,6 +1461,31 @@ public:
         player->UpdateSkillsToMaxSkillsForLevel();
         return true;
     }
+
+	//Stitch commande presse papier pour "ncp id", "npc guid", "gob id","gob id" 
+	static bool HandleClipCommand(ChatHandler* handler, char const* args)
+	{
+		if (!*args)
+			return false;
+#ifdef _WIN32
+		size_t len = strlen(args) + 1;
+		if (OpenClipboard(nullptr))
+		{
+			EmptyClipboard();
+			HGLOBAL h = GlobalAlloc(GMEM_MOVEABLE, len);
+			if (h)
+			{
+				memcpy(GlobalLock(h), args, len);
+				GlobalUnlock(h);
+				SetClipboardData(CF_TEXT, h);
+			}
+			CloseClipboard();
+		}
+#endif
+		handler->SendSysMessage(args);
+		return true;
+	}
+
 
 	//Stitch commande pour conaitre les metiers d'une cible
 	static bool HandleSkillsInfoCommand(ChatHandler* handler, char const* /*args*/)
