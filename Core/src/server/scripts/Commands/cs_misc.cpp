@@ -1478,11 +1478,6 @@ public:
 				msg += std::to_string(id) + ":" + std::to_string(target->GetPureMaxSkillValue(id)) + ",";
 				//msg += std::to_string(id) + ",";
 
-		//Stitch commande pour conaitre les metiers d'une cible
-		//Stitch TMP
-		TC_LOG_ERROR("server", "SKILLS msg=%s", msg.c_str());
-		//Player* me = handler->GetSession()->GetPlayer();
-		//me->Whisper(msg, LANG_ADDON, me);
 		handler->SendSysMessage(msg.c_str());
 
 
@@ -1544,22 +1539,14 @@ public:
         // the max level of the new profession.
         uint16 max = maxPureSkill ? atoul(maxPureSkill) : targetHasSkill ? target->GetPureMaxSkillValue(skill) : uint16(level);
 
-
-		//Stitch TMP
-		TC_LOG_ERROR("server", "SETSKILL skill=%d level=%d max=%u hasSkill=%d", skill, level, uint32(max), int(targetHasSkill));
-
         if (level <= 0 || level > max || max <= 0)
             return false;
 
         // If the player has the skill, we get the current skill step. If they don't have the skill, we
         // add the skill to the player's book with step 1 (which is the first rank, in most cases something
         // like 'Apprentice <skill>'.
-		//Stitch TMP
-		TC_LOG_ERROR("server", "SETSKILL avant: alch=%u calli=%u", target->GetSkillValue(171), target->GetSkillValue(773));
 
         target->SetSkill(skill, targetHasSkill ? target->GetSkillStep(skill) : 1, level, max);
-		//Stitch TMP
-		TC_LOG_ERROR("server", "SETSKILL apres: alch=%u calli=%u", target->GetSkillValue(171), target->GetSkillValue(773));
 
         handler->PSendSysMessage(LANG_SET_SKILL, skill, skillLine->DisplayName_lang, handler->GetNameLink(target).c_str(), level, max);
         return true;

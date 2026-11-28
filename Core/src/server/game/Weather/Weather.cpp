@@ -65,8 +65,6 @@ static uint32 GetCustomLightId()
 #include"World.h"
 #include "DBCStores.h"
 #include "WeatherMgr.h"
-//Stitch TMP
-//#include "Map.h"
 
 /// Create the Weather object
 Weather::Weather(uint32 zone, WeatherData const* weatherChances)
