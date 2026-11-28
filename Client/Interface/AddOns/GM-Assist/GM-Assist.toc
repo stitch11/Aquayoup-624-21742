@@ -1,0 +1,8 @@
+## Interface: 60200
+## Title: GM-Assist
+## Notes: Outils GM rapides
+## Author: Stitch
+## SavedVariables: GMAssistDB
+
+GM-Assist.lua
+GM-Assist-Events.lua

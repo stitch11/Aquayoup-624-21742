@@ -1,0 +1,4 @@
+## Interface: 60200
+## Title: NotifySize
+## Notes: Agrandit x3 les messages .notify et ajoute un fond noir 50%
+NotifySize.lua

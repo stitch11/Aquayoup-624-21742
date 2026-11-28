@@ -1,0 +1,9 @@
+## Interface: 60200
+## Title-frFR: |cff9F3FFFEasy-TP
+## Author: |cff9F3FFFMerwein
+## Version: 2.0
+## Notes-frFR: Addon utilitaire pour GM qui permet de se téléporter. C'est une exclusivité Easy-Mangos (|cff0070ddhttp://easy-mangos.wowdb.fr/|r).
+## Débugué et etendu aux cartes jusqu'en Draenor 5.2.4 21742 par Stitch
+## DefaultState: Enabled
+## LoadOnDemand: 0
+Easy-TP.xml
