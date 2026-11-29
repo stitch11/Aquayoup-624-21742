@@ -3237,7 +3237,7 @@ void Spell::EffectWeaponDmg(SpellEffIndex effIndex)
 	if (m_spellInfo->GetEffect(effIndex)->Effect == SPELL_EFFECT_WEAPON_DAMAGE)
 	{
 		const float WEAPON_DMG_MULT_PLAYER = 1.0f; // joueurs, pets, gardiens, totems
-		const float WEAPON_DMG_MULT_CREATURE = 1.0f; // mobs
+		const float WEAPON_DMG_MULT_CREATURE = 1.0f; // mobs : temporairement ramené a x1
 
 		if (m_caster->GetTypeId() == TYPEID_PLAYER || m_caster->IsControlledByPlayer())
 			effDmg = uint32(effDmg * WEAPON_DMG_MULT_PLAYER);
@@ -3245,6 +3245,17 @@ void Spell::EffectWeaponDmg(SpellEffIndex effIndex)
 			effDmg = uint32(effDmg * WEAPON_DMG_MULT_CREATURE);
 	}
 
+	//Stitch SPELL_EFFECT_WEAPON_DAMAGE_NOSCHOOL x1.25 pour les mobs
+	if (m_spellInfo->GetEffect(effIndex)->Effect == SPELL_EFFECT_WEAPON_DAMAGE_NOSCHOOL)
+	{
+		const float WEAPON_DMG_MULT_PLAYER = 1.0f; // joueurs, pets, gardiens, totems
+		const float WEAPON_DMG_MULT_CREATURE = 1.25f; // mobs : temporairement ramené a x1
+
+		if (m_caster->GetTypeId() == TYPEID_PLAYER || m_caster->IsControlledByPlayer())
+			effDmg = uint32(effDmg * WEAPON_DMG_MULT_PLAYER);
+		else
+			effDmg = uint32(effDmg * WEAPON_DMG_MULT_CREATURE);
+	}
 	m_damage += effDmg;
 
 
