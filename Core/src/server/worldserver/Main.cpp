@@ -166,6 +166,9 @@ extern int main(int argc, char** argv)
 	TC_LOG_INFO("server.worldserver", "xx * Commande .debloc: teleporte a Hurlevent ou Orgrimmar suivant sa faction 	  xx");
 	TC_LOG_INFO("server.worldserver", "xx * Météo ameliorée: visuel tempete,neige,pluie avec deplacement ralenti,par area xx");
 	TC_LOG_INFO("server.worldserver", "xx * Météo ameliorée: mode beau temp: lumière ambiante,ombres,couleurs (*.conf)    xx");
+	TC_LOG_INFO("server.worldserver", "xx * Debug zone Vashj'ir : bug tomber sans fin                                     xx");
+	TC_LOG_INFO("server.worldserver", "xx * Support Addon GM-Assist                                                       xx");
+	TC_LOG_INFO("server.worldserver", "xx * Support Keira-WOD-624 (gestionaire de DB                                      xx");
 	TC_LOG_INFO("server.worldserver", "xx                                                                                 xx");
 	TC_LOG_INFO("server.worldserver", "xx * Diverses autres majs,debugs,custom, etc ... voir forum                        xx");
 	TC_LOG_INFO("server.worldserver", "xx * Un grand Merci a Noc, Scade, Claude et Chatgpt pour leurs aides               xx");

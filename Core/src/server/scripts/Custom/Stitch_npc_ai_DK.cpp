@@ -290,6 +290,11 @@ public: Stitch_npc_ai_dk() : CreatureScript("Stitch_npc_ai_dk") { }
 				me->RemoveAura(18795);	// Retire Dort allongé + zzz 
 				me->RemoveAura(43905);	// Retire Ivre
 				me->RemoveAura(101090);	// Retire Danse
+				me->RemoveAura(175902);	// Assis & triste
+				me->RemoveAura(120703);	// Dort allongé + ZZZ
+				me->RemoveAura(31261);	// Feindre la mort
+				me->RemoveAura(64082);	// Joute
+				me->RemoveAura(107674);	// Sommeil allongé
 				me->HandleEmoteCommand(0);
 				me->SetUInt32Value(UNIT_NPC_EMOTESTATE, 0); // Autre façon de retirer des émotes pour les cas particuliers
 				me->SetByteValue(UNIT_FIELD_BYTES_1, 0, 0);

@@ -254,6 +254,19 @@ void WorldSession::SendTrainerBuyFailed(ObjectGuid trainerGUID, uint32 spellID, 
     SendPacket(trainerBuyFailed.Write());
 }
 
+//Stitch emote & aura : Gossip = Retire certaines Aura, emotes & Bytes
+void WorldSession::HandleCloseInteraction(WorldPackets::Null& /*packet*/)
+{
+	if (_lastGossipNpc.IsEmpty())
+		return;
+
+	if (Creature* unit = ObjectAccessor::GetCreature(*_player, _lastGossipNpc))
+		if (unit->IsAlive() && !unit->IsInCombat())
+			unit->LoadCreaturesAddon();
+
+	_lastGossipNpc.Clear();
+}
+
 void WorldSession::HandleGossipHelloOpcode(WorldPackets::NPC::Hello& packet)
 {
     Creature* unit = GetPlayer()->GetNPCIfCanInteractWith(packet.Unit, UNIT_NPC_FLAG_GOSSIP);
@@ -262,6 +275,31 @@ void WorldSession::HandleGossipHelloOpcode(WorldPackets::NPC::Hello& packet)
         TC_LOG_DEBUG("network", "WORLD: HandleGossipHelloOpcode - %s not found or you can not interact with him.", packet.Unit.ToString().c_str());
         return;
     }
+
+
+	//Stitch emote & aura : Gossip = Retire certaines Aura, emotes & Bytes
+	unit->RemoveAura(80264);	// Retire Marche a pas de loup
+	unit->RemoveAura(152891);	// Retire Avance a pas de loup invisible
+	unit->RemoveAura(104015);	// Retire affaissé / Stun
+	unit->RemoveAura(153964);	// Retire agenouillé, avec evade
+	unit->RemoveAura(42648);	// Retire Dort allongé + zzz
+	unit->RemoveAura(18795);	// Retire Dort allongé + zzz 
+	unit->RemoveAura(43905);	// Retire Ivre
+	unit->RemoveAura(101090);	// Retire Danse
+
+	unit->RemoveAura(175902);	// Assis & triste
+	unit->RemoveAura(120703);	// Dort allongé + ZZZ
+	unit->RemoveAura(31261);	// Feindre la mort
+	unit->RemoveAura(64082);	// Joute
+	unit->RemoveAura(107674);	// Sommeil allongé
+
+	unit->HandleEmoteCommand(0);
+	unit->SetUInt32Value(UNIT_NPC_EMOTESTATE, 0); // Autre façon de retirer des émotes pour les cas particuliers
+	unit->SetByteValue(UNIT_FIELD_BYTES_1, 0, 0);
+	unit->SetByteValue(UNIT_FIELD_BYTES_2, 0, 0);
+	unit->SetUInt32Value(UNIT_NPC_EMOTESTATE, 0);
+	_lastGossipNpc = unit->GetGUID();
+
 
     // set faction visible if needed
     if (FactionTemplateEntry const* factionTemplateEntry = sFactionTemplateStore.LookupEntry(unit->getFaction()))
