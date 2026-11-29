@@ -2106,7 +2106,10 @@ float GridMap::getHeightFromUint16(float x, float y) const
 float GridMap::getMinHeight(float x, float y) const
 {
     if (!_minHeight)
-        return -500.0f;
+
+		//Stitch Vashj'ir : eau : bug tomber sans fin 
+        //return -500.0f;
+		return -2000.0f;
 
     static uint32 const indices[] =
     {
@@ -2366,9 +2369,15 @@ float Map::GetHeight(float x, float y, float z, bool checkVMap /*= true*/, float
 float Map::GetMinHeight(float x, float y) const
 {
     if (GridMap const* grid = const_cast<Map*>(this)->GetGrid(x, y))
-        return grid->getMinHeight(x, y);
 
-    return -500.0f;
+		//Stitch Vashj'ir : eau : bug tomber sans fin 
+		return std::min(grid->getMinHeight(x, y), -2000.0f);
+        //return grid->getMinHeight(x, y);
+
+	//Stitch Vashj'ir : eau : bug tomber sans fin 
+    //return -500.0f;
+	return -2000.0f;
+
 }
 
 inline bool IsOutdoorWMO(uint32 mogpFlags, int32 /*adtId*/, int32 /*rootId*/, int32 /*groupId*/, WMOAreaTableEntry const* wmoEntry, AreaTableEntry const* atEntry)

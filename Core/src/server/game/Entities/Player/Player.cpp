@@ -1414,7 +1414,8 @@ void Player::Update(uint32 p_time)
 	//DELETE FROM `spell_area` WHERE  `spell_area`.`area` = 214  AND `spell_area`.`spell` = 50224;
 	//INSERT INTO `spell_area` (`spell`, `area`, `quest_start`, `quest_end`, `aura_spell`, `racemask`, `gender`, `autocast`, `quest_start_status`, `quest_end_status`) VALUES (50224, 214, 0, 0, 0, 0, 2, 1, 18, 1);	# WARNING FATIGUE
 
-	if (GetZoneId() == 5145 || GetZoneId() == 214)
+	/* BUG CORRIG2, Ligne non effacé pour plus tard --------------------
+	if (GetZoneId() == 5145 || GetZoneId() == 214) // 5145,214,308,4048
 	{
 		if (IsInWater())
 		{
@@ -1424,7 +1425,7 @@ void Player::Update(uint32 p_time)
 		PlayDirectSound(114);
 		}
 	}
-
+*/
 	if (GetZoneId() == 308) // La mer interdite
 	{
 			SendMirrorTimer(BREATH_TIMER, m_MirrorTimer[BREATH_TIMER], m_MirrorTimer[BREATH_TIMER], -1);
