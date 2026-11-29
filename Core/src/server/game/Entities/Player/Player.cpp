@@ -834,10 +834,12 @@ void Player::HandleDrowning(uint32 time_diff)
     if (!m_MirrorTimerFlags)
         return;
 
-//Stitch fatigue annulé en Vashj'ir
-	if (GetZoneId() == 4815) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// Foret de Varech'tar
-	if (GetZoneId() == 5144) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// Etendues Chatoyantes
-	if (GetZoneId() == 5146) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// Etendues Chatoyantes
+//Stitch fatigue annulé en Vashj'ir 
+	if (GetZoneId() == 4815) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// Forêt de Varech'thar
+	if (GetZoneId() == 5143) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// Forêt de Varech'thar
+	if (GetZoneId() == 5144) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// Étendue chatoyante
+	if (GetZoneId() == 5145) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// Profondeurs abyssales
+	if (GetZoneId() == 5146) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// Vashj'ir
 
 	if (GetZoneId() == 357) { StopMirrorTimer(BREATH_TIMER); StopMirrorTimer(FATIGUE_TIMER); return; }	// 1121 Ile de l'effroi
 
