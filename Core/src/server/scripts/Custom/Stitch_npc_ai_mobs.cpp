@@ -175,7 +175,7 @@ public: Stitch_npc_ai_mobs() : CreatureScript("Stitch_npc_ai_mobs") { }
 			uint32 liste_spell_A_8[2] = { 118140, 118140 };						// Pince 118140
 			uint32 liste_spell_B_8[3] = { 84867, 84867, 79175 };				// Balayage fracassant 84867 (griffe, armure -5%, cumulable 5 fois), Coup frénétique 79175
 			uint32 liste_agro_8[2] = { 89712, 80807 };							// Griffure bondissante (bond) 89712, Splendeur 80807 (cone nuage terre)
-			uint32 liste_Buf_8[2] = { 22863, 5171 };							// Vitesse 22863 (10s 30%), Débiter 5171 (vitesse d'attaque)
+			uint32 liste_Buf_8[2] = { 22863, 18501 };							// Vitesse 22863 (10s 30%), Enrager 18501 (dégâts + Vitesse d’attaque + 30%)
 
 			// 9	Gorille - CREATURE_FAMILY_GORILLA	
 			uint32 liste_spell_A_9[4] = { 51944, 119004, 119004, 131193 };			// Piétiner 51944, Violent coup direct 119004, Choc 131193 (coup de poing 30/lvl)
