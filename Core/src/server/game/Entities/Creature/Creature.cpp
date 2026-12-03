@@ -855,14 +855,17 @@ void Creature::Update(uint32 diff)
 
 		case CREATURE_FAMILY_SUCCUBUS:				// Succube
 		case CREATURE_FAMILY_DOOMGUARD:				// Doomguard
-		case CREATURE_FAMILY_NETHER_RAY:			// Raie du Neant
 		case CREATURE_FAMILY_WASP:					// Guepe
 		case CREATURE_FAMILY_VOIDLORD:				// Seigneur du Vide
 			SetSpeedRate(MOVE_WALK, 0.75f);							// hors combat
 			SetSpeedRate(MOVE_RUN, 1.0f);							// en combat
 			SetSpeedRate(MOVE_SWIM, 0.8f);							// en nageant
 			break;
-
+		case CREATURE_FAMILY_NETHER_RAY:			// Raie du Neant
+			SetSpeedRate(MOVE_WALK, 1.00f);							// hors combat
+			SetSpeedRate(MOVE_RUN, 1.5f);							// en combat
+			SetSpeedRate(MOVE_SWIM, 1.0f);							// en nageant
+			break;
 		case CREATURE_FAMILY_WATER_ELEMENTAL:		//Elementaire d'eau
 		case CREATURE_FAMILY_MTWATERELEMENTAL:		//Elementaire d'eau
 			SetSpeedRate(MOVE_WALK, 0.8f);							// hors combat
