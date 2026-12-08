@@ -120,7 +120,8 @@ bool Weather::ReGenerate()
 	// WEATHER_TYPE_FINE = 0, WEATHER_TYPE_RAIN (Pluie) = 1, WEATHER_TYPE_SNOW (Neige) = 2,
 	//  WEATHER_TYPE_STORM (TEMPÊTE) = 3,WEATHER_TYPE_THUNDERS (TONNERRE)= 86, WEATHER_TYPE_BLACKRAIN (PLUIE NOIRE) = 90
 	
-	
+	/* 
+	//Stitch TMP
 	uint32 forcedZone = m_zone;
 	if (AreaTableEntry const* areaEntry = sAreaTableStore.LookupEntry(m_zone))
 		if (areaEntry->ParentAreaID)
@@ -140,50 +141,6 @@ bool Weather::ReGenerate()
 		}
 		break;
 	}
-	case 4:    // Terres foudroyées
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 8)
-		{
-			m_type = WEATHER_TYPE_THUNDERS;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 65:    // Desolation des dragon 
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 8)
-		{
-			m_type = WEATHER_TYPE_SNOW;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 67:    // Les pics Foudroyés 
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 8)
-		{
-			m_type = WEATHER_TYPE_SNOW;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 210:    // La couronne de glace  
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 6)
-		{
-			m_type = WEATHER_TYPE_SNOW;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
 	case 440:    // Tanaris
 	{
 		uint8 Tmp = urand(1, 10);
@@ -195,129 +152,11 @@ bool Weather::ReGenerate()
 		}
 		break;
 	}
-	case 618:    // Berceau-de-l'hiver
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 8)
-		{
-			m_type = WEATHER_TYPE_SNOW;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 1377:    // Silitus
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 4)
-		{
-			m_type = WEATHER_TYPE_STORM;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 3520:    // Vallée d'ombrelune
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 5)
-		{
-			m_type = /*WEATHER_TYPE_STORM */ WEATHER_TYPE_THUNDERS;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 3521:    // Marecage de Zangar
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 3)
-		{
-			m_type = WEATHER_TYPE_RAIN;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 3523:    // Raz-de-Néant 
-	{
-		uint8 Tmp = urand(1,10);
-		if (Tmp < 3)
-		{
-			m_type = /*WEATHER_TYPE_STORM*/ WEATHER_TYPE_THUNDERS;
-			m_grade = 1.0f;
-			return true;
-		}
-		else if (Tmp < 6)
-		{
-			m_type = WEATHER_TYPE_STORM;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 3711:    // Bassin de Sholazar 
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 3)
-		{
-			m_type = WEATHER_TYPE_RAIN;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 4197:    //  Joug-d'Hiver 
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 5)
-		{
-			m_type = WEATHER_TYPE_SNOW;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 5841:    //  Sommet de kun-Lai
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 7)
-		{
-			m_type = WEATHER_TYPE_SNOW;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 6134:    //  Etendues Sauvage de Krasarang
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 4)
-		{
-			m_type = WEATHER_TYPE_RAIN;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-	case 6720:    //  Crete de GivreFeu
-	{
-		uint8 Tmp = urand(1, 10);
-		if (Tmp < 6)
-		{
-			m_type = WEATHER_TYPE_SNOW;
-			m_grade = 1.0f;
-			return true;
-		}
-		break;
-	}
-
-
 
 	default:
 		break;
 	}
-
+	*/
 
 
     if (!m_weatherChances)
