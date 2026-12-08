@@ -309,8 +309,11 @@ public: Stitch_npc_ai_lancier() : CreatureScript("Stitch_npc_ai_lancier") { }
 
 						if (Spell_respawn_evade != 0) { me->CastSpell(me, Spell_respawn_evade, true); }
 
-						
-						Pet* pet = victim->ToPlayer()->GetPet();
+						//Stitch crash si victim est non player
+						//Pet* pet = victim->ToPlayer()->GetPet();
+						Pet* pet = nullptr;
+						if (Player* plr = victim->ToPlayer())
+							pet = plr->GetPet();
 					}
 
 					// ############################################################################################################################################
