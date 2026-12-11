@@ -32,7 +32,7 @@
 
 #include <ctime>
 
-//Stitch jour permanent : 9000 = jour (skybox 130), 9001 = nuit (skybox 159)
+//Stitch jour permanent : 9000 = jour (skybox 130), 9001 = nuit (skybox 159), 9002 tempete
 static uint32 GetCustomLightId()
 {
 	time_t now = sWorld->GetGameTime();
@@ -372,7 +372,9 @@ bool Weather::UpdateWeather()
 		if (m_type == WEATHER_TYPE_SNOW)
 			lightId = 6586;
 		else if (m_type == WEATHER_TYPE_STORM)
-			lightId = 6587;
+			//Stitch meteo visibilité tempete
+			//lightId = 6587;
+			lightId = 9002;
 	}
 
 
@@ -381,11 +383,16 @@ bool Weather::UpdateWeather()
 	   if (m_type == WEATHER_TYPE_SNOW)
 		   lightId = 6586;
 	   else if (m_type == WEATHER_TYPE_STORM)
-		   lightId = 6587;
+		   //Stitch meteo visibilité tempete
+		   //lightId = 6587;
+		   lightId = 9002;
    }
 
    //Stitch 
-   if (sWorld->getBoolConfig(CONFIG_WEATHER_CUSTOM_LIGHT)) lightId = GetCustomLightId();
+   //Stitch meteo visibilité tempete
+   //if (sWorld->getBoolConfig(CONFIG_WEATHER_CUSTOM_LIGHT)) lightId = GetCustomLightId();
+   if (sWorld->getBoolConfig(CONFIG_WEATHER_CUSTOM_LIGHT) && lightId != 9002) lightId = GetCustomLightId();
+
 
    m_lastLightId = lightId; //Stitch jour permanent
 
