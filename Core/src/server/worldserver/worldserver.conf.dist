@@ -118,6 +118,8 @@ Weather.RainMaxDuration = 1
 #        Description: Météo Lumière par beau temps personnalisée (Light 9000) .
 #        Default:     1 - (Activée)
 #                     0 - (Désactivée)
+#
+# >>>>>> En partie écrasé par météo , laisser a 1 <<<<<<
 
 Weather.CustomLight = 1
 
