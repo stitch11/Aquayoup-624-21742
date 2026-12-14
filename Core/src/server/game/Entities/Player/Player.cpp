@@ -7155,9 +7155,12 @@ void Player::UpdateArea(uint32 newArea)
 	if (sWorld->getBoolConfig(CONFIG_WEATHER) && !HasAuraType(SPELL_AURA_FORCE_WEATHER))
 	{
 		uint32 weatherId = WeatherMgr::ResolveWeatherId(newArea, m_zoneUpdateId);
-		if (Weather* weather = weatherId ? WeatherMgr::FindWeather(weatherId) : nullptr)
+		Weather* weather = weatherId ? WeatherMgr::FindWeather(weatherId) : nullptr;
+		if (!weather && weatherId)
+			weather = WeatherMgr::AddWeather(weatherId);
+		if (weather)
 			weather->SendWeatherUpdateToPlayer(this);
-		else if (!weatherId || !WeatherMgr::AddWeather(weatherId))
+		else
 			WeatherMgr::SendFineWeatherUpdateToPlayer(this);
 	}
 
