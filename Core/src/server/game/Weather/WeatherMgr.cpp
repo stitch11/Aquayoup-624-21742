@@ -31,6 +31,7 @@
 //Stitch meteo : area plutot que zone
 #include "WeatherMgr.h"	
 #include "DBCStores.h"
+#include <unordered_set>
 namespace WeatherMgr
 {
 
@@ -40,6 +41,7 @@ namespace WeatherMgr
 		typedef std::unordered_map<uint32, WeatherData> WeatherZoneMap;
 
 		WeatherMap m_weathers;
+		std::unordered_set<uint32> mNoStormAreas;
 		WeatherZoneMap mWeatherZoneMap;
 
 		WeatherData const* GetWeatherData(uint32 zone_id)
@@ -71,11 +73,12 @@ namespace WeatherMgr
 	//Stitch meteo : area plutot que zone
 	uint32 ResolveWeatherId(uint32 areaId, uint32 zoneId)
 	{
-		//if (areaId && (GetWeatherData(areaId) || GetWeatherData(zoneId)))
-		if (areaId && GetWeatherData(areaId))
+		if (areaId && mNoStormAreas.count(areaId))
 			return areaId;
 		if (zoneId && GetWeatherData(zoneId))
 			return zoneId;
+		if (areaId && GetWeatherData(areaId))
+			return areaId;
 		return 0;
 	}
 
@@ -154,6 +157,20 @@ namespace WeatherMgr
 					TC_LOG_ERROR("sql.sql", "Weather for zone %u season %u has wrong storm chance > 100%%", zone_id, season);
 				}
 			}
+
+
+			bool noStorm = true;
+			for (uint8 season = 0; season < WEATHER_SEASONS; ++season)
+				if (wzc.data[season].stormChance != 1)
+					noStorm = false;
+
+			if (noStorm)
+			{
+				for (uint8 season = 0; season < WEATHER_SEASONS; ++season)
+					wzc.data[season].stormChance = 0;
+				mNoStormAreas.insert(zone_id);
+			}
+
 
 			wzc.ScriptId = sObjectMgr->GetScriptId(fields[13].GetString());
 
