@@ -6686,12 +6686,18 @@ inline void CheckGOConsumable(GameObjectTemplate const* goInfo, uint32 dataN, ui
         goInfo->entry, goInfo->type, N, dataN);
 }
 
-void ObjectMgr::LoadGameObjectTemplate()
+//Stitch commande .reload gameobject_template
+//void ObjectMgr::LoadGameObjectTemplate()
+void ObjectMgr::LoadGameObjectTemplate(uint32 onlyEntry)
+
+
 {
     uint32 oldMSTime = getMSTime();
 
     for (GameObjectsEntry const* db2go : sGameObjectsStore)
     {
+		if (onlyEntry && db2go->ID != onlyEntry)
+			continue;
         GameObjectTemplate& go = _gameObjectTemplateStore[db2go->ID];
         go.entry = db2go->ID;
         go.type = db2go->Type;
@@ -6706,15 +6712,14 @@ void ObjectMgr::LoadGameObjectTemplate()
         go.ScriptId = 0;
     }
 
-    //                                               0      1     2          3     4         5               6     7        8      9
-    QueryResult result = WorldDatabase.Query("SELECT entry, type, displayId, name, IconName, castBarCaption, unk1, faction, flags, size, "
-    //                                        10     11     12     13     14     15     16     17     18     19     20      21      22
-                                             "Data0, Data1, Data2, Data3, Data4, Data5, Data6, Data7, Data8, Data9, Data10, Data11, Data12, "
-    //                                        23      24      25      26      27      28      29      30      31      32      33      34      35      36      37      38
-                                             "Data13, Data14, Data15, Data16, Data17, Data18, Data19, Data20, Data21, Data22, Data23, Data24, Data25, Data26, Data27, Data28, "
-    //                                        39      40       41     42      43        44      45
-                                             "Data29, Data30, Data31, Data32, unkInt32, AIName, ScriptName "
-                                             "FROM gameobject_template");
+
+	QueryResult result = WorldDatabase.PQuery("SELECT entry, type, displayId, name, IconName, castBarCaption, unk1, faction, flags, size, "
+		"Data0, Data1, Data2, Data3, Data4, Data5, Data6, Data7, Data8, Data9, Data10, Data11, Data12, "
+		"Data13, Data14, Data15, Data16, Data17, Data18, Data19, Data20, Data21, Data22, Data23, Data24, Data25, Data26, Data27, Data28, "
+		"Data29, Data30, Data31, Data32, unkInt32, AIName, ScriptName "
+		// Stitch : commande .reload gameobject_template
+		"FROM gameobject_template %s",
+		onlyEntry ? ("WHERE entry = " + std::to_string(onlyEntry)).c_str() : "");
 
     if (!result)
     {
@@ -6722,7 +6727,11 @@ void ObjectMgr::LoadGameObjectTemplate()
         return;
     }
 
-    _gameObjectTemplateStore.rehash(result->GetRowCount());
+	//Stitch commande .reload gameobject_template
+    //_gameObjectTemplateStore.rehash(result->GetRowCount());
+	if (!onlyEntry)
+		_gameObjectTemplateStore.rehash(result->GetRowCount());
+
     uint32 count = 0;
     do
     {

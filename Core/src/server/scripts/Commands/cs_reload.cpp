@@ -86,6 +86,7 @@ public:
             { "creature_queststarter",         rbac::RBAC_PERM_COMMAND_RELOAD_CREATURE_QUESTSTARTER,            true,  &HandleReloadCreatureQuestStarterCommand,       "" },
             { "creature_summon_groups",        rbac::RBAC_PERM_COMMAND_RELOAD_CREATURE_SUMMON_GROUPS,           true,  &HandleReloadCreatureSummonGroupsCommand,       "" },
             { "creature_template",             rbac::RBAC_PERM_COMMAND_RELOAD_CREATURE_TEMPLATE,                true,  &HandleReloadCreatureTemplateCommand,           "" },
+			{ "gameobject_template", rbac::RBAC_PERM_COMMAND_RELOAD_CREATURE_TEMPLATE, true, &HandleReloadGameObjectTemplateCommand, "" },
 			{ "creature_template_outfits",	   rbac::RBAC_PERM_COMMAND_RELOAD_CREATURE_TEMPLATE,				true,  &HandleReloadCreatureTemplateOutfitsCommand,	   "" },
 			{ "criteria_data",                 rbac::RBAC_PERM_COMMAND_RELOAD_CRITERIA_DATA,                    true,  &HandleReloadCriteriaDataCommand,               "" },
             { "disables",                      rbac::RBAC_PERM_COMMAND_RELOAD_DISABLES,                         true,  &HandleReloadDisablesCommand,                   "" },
@@ -452,6 +453,26 @@ public:
         handler->SendGlobalGMSysMessage("Creature template reloaded.");
         return true;
     }
+
+	//Stitch commande .reload gameobject_template
+	static bool HandleReloadGameObjectTemplateCommand(ChatHandler* handler, const char* args)
+	{
+		if (!*args)
+			return false;
+
+		char* tail = strtok((char*)args, " ");
+		while (tail)
+		{
+			uint32 entry = uint32(atoi(tail));
+			if (entry)
+			{
+				sObjectMgr->LoadGameObjectTemplate(entry);
+				handler->PSendSysMessage("GameObject template (%u) rechargé.", entry);
+			}
+			tail = strtok(nullptr, " ");
+		}
+		return true;
+	}
 
 	static bool HandleReloadCreatureTemplateOutfitsCommand(ChatHandler* handler, const char* /*args*/)
 	{

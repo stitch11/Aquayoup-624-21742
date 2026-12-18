@@ -765,7 +765,10 @@ class TC_GAME_API ObjectMgr
         GameObjectTemplateContainer const* GetGameObjectTemplates() const { return &_gameObjectTemplateStore; }
         int LoadReferenceVendor(int32 vendor, int32 item, uint8 type, std::set<uint32> *skip_vendors);
 
-        void LoadGameObjectTemplate();
+		//Stitch commande .reload gameobject_template
+		void LoadGameObjectTemplate(uint32 onlyEntry = 0);
+        //void LoadGameObjectTemplate();
+
         void AddGameobjectInfo(GameObjectTemplate* goinfo);
 
         CreatureTemplate const* GetCreatureTemplate(uint32 entry);
