@@ -168,7 +168,8 @@ extern int main(int argc, char** argv)
 	TC_LOG_INFO("server.worldserver", "xx * Météo ameliorée: mode beau temp: lumière ambiante,ombres,couleurs (*.conf)    xx");
 	TC_LOG_INFO("server.worldserver", "xx * Debug zone Vashj'ir : bug tomber sans fin                                     xx");
 	TC_LOG_INFO("server.worldserver", "xx * Support Addon GM-Assist                                                       xx");
-	TC_LOG_INFO("server.worldserver", "xx * Support Keira-WOD-624 (gestionaire de DB                                      xx");
+	TC_LOG_INFO("server.worldserver", "xx * Support Keira-WOD-624 (gestionaire de DB)                                     xx");
+	TC_LOG_INFO("server.worldserver", "xx * .addheritage : Commande GM qui donne un équipement héritage a la cible        xx");
 	TC_LOG_INFO("server.worldserver", "xx                                                                                 xx");
 	TC_LOG_INFO("server.worldserver", "xx * Diverses autres majs,debugs,custom, etc ... voir forum                        xx");
 	TC_LOG_INFO("server.worldserver", "xx * Un grand Merci a Noc, Scade, Claude et Chatgpt pour leurs aides               xx");
