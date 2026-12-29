@@ -138,7 +138,7 @@ extern int main(int argc, char** argv)
     TC_LOG_INFO("server.worldserver", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
     TC_LOG_INFO("server.worldserver", "xx                             Core Aquayoup 2026                                  xx");
 	TC_LOG_INFO("server.worldserver", "xx                                                                                 xx");
-	TC_LOG_INFO("server.worldserver", "xx   basé sur le core Trinity 2017-06-16 , Commit ff6aa40                          xx");
+	TC_LOG_INFO("server.worldserver", "xx   basÃ© sur le core Trinity 2017-06-16 , Commit ff6aa40                          xx");
 	TC_LOG_INFO("server.worldserver", "xx                                                                                 xx");
 	TC_LOG_INFO("server.worldserver", "xx * Toutes les Classes pour toutes les Races                                      xx");
 	TC_LOG_INFO("server.worldserver", "xx * Extension de classe Vampire pour le voleur                                    xx");
@@ -149,27 +149,27 @@ extern int main(int argc, char** argv)
 	TC_LOG_INFO("server.worldserver", "xx * PNJ change race,faction,apparence,panda                      NPC 15000142     xx");
 	TC_LOG_INFO("server.worldserver", "xx * Pet Demo utilisent desormais energie plutot que le mana                       xx");
 	TC_LOG_INFO("server.worldserver", "xx * Pet & FakePlayers donnent de l'XP et sont plus efficace                       xx");
-	TC_LOG_INFO("server.worldserver", "xx * Options de depart: lvl & lieu de départ dans sa faction      NPC 15000386     xx");
-	TC_LOG_INFO("server.worldserver", "xx * Guilde par defaut a la création d'un perso                                    xx");
+	TC_LOG_INFO("server.worldserver", "xx * Options de depart: lvl & lieu de dÃ©part dans sa faction      NPC 15000386     xx");
+	TC_LOG_INFO("server.worldserver", "xx * Guilde par defaut a la crÃ©ation d'un perso                                    xx");
 	TC_LOG_INFO("server.worldserver", "xx * FunRate (joueur) stat,heal,dps,temps de cast,power...                         xx");
-	TC_LOG_INFO("server.worldserver", "xx * DressNPC (creature_template_outfits , modelid1 a modelid4 en négatif)         xx");
+	TC_LOG_INFO("server.worldserver", "xx * DressNPC (creature_template_outfits , modelid1 a modelid4 en nÃ©gatif)         xx");
 	TC_LOG_INFO("server.worldserver", "xx * NPC_AI_xxx Script de classes et autres pour mobs classiques                   xx");
-	TC_LOG_INFO("server.worldserver", "xx * Action suite a un événement Joueur(Apprentissage, connexion, levelup, zone    xx");
+	TC_LOG_INFO("server.worldserver", "xx * Action suite a un Ã©vÃ©nement Joueur(Apprentissage, connexion, levelup, zone    xx");
 	TC_LOG_INFO("server.worldserver", "xx * Entrer en Donjon en solo et mode Mytique et commande pour quiter .exitdj      xx");
 	TC_LOG_INFO("server.worldserver", "xx * Rate loot par rang de creature 0 a 4                                          xx");
 	TC_LOG_INFO("server.worldserver", "xx * Ecurie chasseur portable 10 slots. NPC 15100055                               xx");
-	TC_LOG_INFO("server.worldserver", "xx * Langue français, Anglais, espagnol(sauf hotfixes, worldserver.conf)           xx");
-	TC_LOG_INFO("server.worldserver", "xx * Langue client forcé(pour dev, worldserver.conf)								  xx");
+	TC_LOG_INFO("server.worldserver", "xx * Langue franÃ§ais, Anglais, espagnol(sauf hotfixes, worldserver.conf)           xx");
+	TC_LOG_INFO("server.worldserver", "xx * Langue client forcÃ©(pour dev, worldserver.conf)                               xx");
 	TC_LOG_INFO("server.worldserver", "xx * Eclairage de jour/nuit : Normal, Jour au lancement, permanent, Cycle          xx");
 	TC_LOG_INFO("server.worldserver", "xx * Extension de l'addon IdTip : bule d'information Guid,debug ID,...             xx");
-	TC_LOG_INFO("server.worldserver", "xx * Commande .telez: Teleporte le GM au meme X,Y mais avec un +-Z.				  xx");
-	TC_LOG_INFO("server.worldserver", "xx * Commande .debloc: teleporte a Hurlevent ou Orgrimmar suivant sa faction 	  xx");
-	TC_LOG_INFO("server.worldserver", "xx * Météo ameliorée: visuel tempete,neige,pluie avec deplacement ralenti,par area xx");
-	TC_LOG_INFO("server.worldserver", "xx * Météo ameliorée: mode beau temp: lumière ambiante,ombres,couleurs (*.conf)    xx");
+	TC_LOG_INFO("server.worldserver", "xx * Commande .telez: Teleporte le GM au meme X,Y mais avec un +-Z.                xx");
+	TC_LOG_INFO("server.worldserver", "xx * Commande .debloc: teleporte a Hurlevent ou Orgrimmar suivant sa faction       xx");
+	TC_LOG_INFO("server.worldserver", "xx * MÃ©tÃ©o ameliorÃ©e: visuel tempete,neige,pluie avec deplacement ralenti,par area xx");
+	TC_LOG_INFO("server.worldserver", "xx * MÃ©tÃ©o ameliorÃ©e: mode beau temp: lumiÃ¨re ambiante,ombres,couleurs (*.conf)    xx");
 	TC_LOG_INFO("server.worldserver", "xx * Debug zone Vashj'ir : bug tomber sans fin                                     xx");
 	TC_LOG_INFO("server.worldserver", "xx * Support Addon GM-Assist                                                       xx");
 	TC_LOG_INFO("server.worldserver", "xx * Support Keira-WOD-624 (gestionaire de DB)                                     xx");
-	TC_LOG_INFO("server.worldserver", "xx * .addheritage : Commande GM qui donne un équipement héritage a la cible        xx");
+	TC_LOG_INFO("server.worldserver", "xx * .addheritage : Commande GM qui donne un equipement heritage a la cible        xx");
 	TC_LOG_INFO("server.worldserver", "xx                                                                                 xx");
 	TC_LOG_INFO("server.worldserver", "xx * Diverses autres majs,debugs,custom, etc ... voir forum                        xx");
 	TC_LOG_INFO("server.worldserver", "xx * Un grand Merci a Noc, Scade, Claude et Chatgpt pour leurs aides               xx");
@@ -247,7 +247,7 @@ extern int main(int argc, char** argv)
     // Launch CliRunnable thread
     std::thread* cliThread = nullptr;
 #ifdef _WIN32
-//Stitch console activé
+//Stitch console activÃ©
    if (sConfigMgr->GetBoolDefault("Console.Enable", true) && (m_ServiceStatus == -1)/* need disable console in service mode*/)
 
 #else
