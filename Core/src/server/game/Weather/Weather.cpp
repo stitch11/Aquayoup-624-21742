@@ -340,6 +340,16 @@ void Weather::SendWeatherUpdateToPlayer(Player* player)
 	////WorldPackets::Misc::Weather weather(GetWeatherState(), m_grade, true); //Stitch meteo : pas de remontee progressive au changement d'area
 	WorldPackets::Misc::Weather weather(GetWeatherState(), 1.0f, true); //Stitch meteo : pas de remontee progressive au changement d'area
 	player->GetSession()->SendPacket(weather.Write());
+
+
+
+	uint32 lightId = GetWeatherLightId(GetWeatherState(), m_type);
+
+	if (lightId)
+		player->GetMap()->SendOverrideLightToPlayer(player, MapLightId(lightId, player->GetMapId()), 100);
+
+
+
 }
 
 /// Send the new weather to all players in the zone
@@ -385,8 +395,6 @@ bool Weather::UpdateWeather()
 	//vrai si la lumière à envoyer est déjà celle de l'envoi précédent. Dans ce cas, rien n'est renvoyé aux joueurs.
 	bool sameLight = (lightId == m_lastLightId);
 
-	//Stitch TMP
-	TC_LOG_ERROR("server", "Stitch custom zone %u cfg %u light %u last %u same %u", m_zone, uint32(sWorld->getBoolConfig(CONFIG_WEATHER_CUSTOM_LIGHT)), lightId, m_lastLightId, uint32(sameLight));
 
 	//renvoie vrai pour les lumières météo(6586, 9003, 9004, 9005).
 	auto isW = [](uint32 l) { return (l >= 9003 && l <= 9005) || l == 6586; };
@@ -398,7 +406,7 @@ bool Weather::UpdateWeather()
 	//écrase le calcul précédent pour tout ce qui n'est pas jour/nuit. 
 	//et donc fog . Ses deux branches valent 1500 aussi, donc la ligne ne change rien pour le moment.
 	if (!dayNightOnly)
-		fadeMs = isW(lightId) ? 1500 : 1500; //Stitch TMP 100:1000
+		fadeMs = isW(lightId) ? 1500 : 1500; 
 
 	//on ne bloque le rappel que si une nouvelle lumière a vraiment été envoyée.
 	if (!sameLight)
@@ -421,6 +429,8 @@ bool Weather::UpdateWeather()
 			p->GetMap()->SendOverrideLightToPlayer(p, MapLightId(lightId, p->GetMapId()), fadeMs);
 		}
 	}
+
+	m_lastLightId = lightId;
 
 	//Stitch Meteo : rafraichir la vitesse + messages (ralentissement déplacement neige/tempete)
 	static std::unordered_map<uint32, bool> s_slowByZone;

@@ -156,6 +156,4 @@ public:
 void AddSC_addheritage_commandscript()
 {
     new addheritage_commandscript();
-	//Stitch TMP
-	TC_LOG_ERROR("server", "addheritage: script charge");
 }
